@@ -81,7 +81,7 @@ class _ModelRequestOverrides(TypedDict, total=False):
 
 
 @dataclass
-class ModelRequest[ContextT]:
+class ModelRequest(Generic[ContextT]):
     """Model request information for the agent."""
 
     model: BaseChatModel
@@ -91,7 +91,7 @@ class ModelRequest[ContextT]:
     tools: list[BaseTool | dict]
     response_format: ResponseFormat | None
     state: AgentState
-    runtime: Runtime[ContextT]  # type: ignore[valid-type]
+    runtime: Runtime[ContextT]
     model_settings: dict[str, Any] = field(default_factory=dict)
 
     def override(self, **overrides: Unpack[_ModelRequestOverrides]) -> ModelRequest[ContextT]:
